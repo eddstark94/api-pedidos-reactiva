@@ -38,12 +38,10 @@ public class PedidoController {
                 .map(ResponseEntity::ok)
                 .defaultIfEmpty(ResponseEntity.notFound().build());
     }
-
-    // Enviar cinco eventos SSE, uno cada segundo
     @GetMapping(value = "/eventos", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> eventos() {
-        return Flux.interval(Duration.ofSeconds(1))
-                .take(5)
-                .map(n -> "Evento #" + (n + 1));
+        return Flux.range(1, 5)
+                .map(n -> "Evento #" + n)
+                .delayElements(Duration.ofSeconds(1));
     }
 }

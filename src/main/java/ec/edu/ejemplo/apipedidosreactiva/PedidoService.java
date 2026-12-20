@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 @Service
 public class PedidoService {
@@ -76,5 +77,12 @@ public class PedidoService {
     public Flux<Pedido> obtenerAprobadosReactivo() {
         return obtenerTodosReactivo()
                 .filter(pedidoAprobado);
+    }
+
+    private final Supplier<String> mensajeEstado =
+            () -> "Servicio de pedidos activo";
+
+    public String obtenerMensajeEstado() {
+        return mensajeEstado.get();
     }
 }
