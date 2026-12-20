@@ -41,4 +41,16 @@ class PedidoServiceTest {
 
         assertNull(pedido);
     }
+
+    @Test
+    void debeMostrarResumenDePedidos() {
+        assertDoesNotThrow(() -> pedidoService.mostrarPedidos());
+    }
+
+    @Test
+    void debeObtenerMensajeDeEstado() {
+        String mensaje = pedidoService.obtenerMensajeEstado();
+
+        assertEquals("Servicio de pedidos activo", mensaje);
+    }
 }
